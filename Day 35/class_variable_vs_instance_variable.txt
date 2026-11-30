@@ -1,0 +1,54 @@
+Note:- Before continuing any further refer to the "bank_account.py" if you don't know the syntax and basics of classes in python.
+
+Difference between self.variable and Class.variable
+
+-self.variable: Applies a change to the variable belonging to the current object only, without changing the corresponding variables of other objects.
+
+-Class.variable: Changes the class variable, which is shared by instances that access it through the class. Therefore, the change can be reflected across those instances.
+
+Remember: "self" refers to the current object, whereas "Class" refers to the class itself.
+
+example code snippet:-
+
+class Employee:
+
+    raise_amount = 2 #this is a class variable
+
+    def __init__(self, name, pay):
+
+        self.name = name
+        self.pay = pay
+
+    def apply_raise(self):
+
+        self.pay = self.pay * self.raise_amount
+
+emp1 = Employee("Test user1", 12000)
+emp2 = Employee("Test_user2", 14000)
+
+print(emp1.__dict__) #the .__dict__ method displays the object's attributes as a dictionary
+print(emp2.__dict__)
+
+emp1.apply_raise()
+emp2.apply_raise()
+
+print(emp1.pay) #this will print only the pay, output: 24000
+print(emp2.pay) #output: 28000
+
+Employee.raise_amount = 3 #this will change the value of the class variable specified "raise_amount" in this case.
+
+emp1.apply_raise()
+emp2.apply_raise()
+
+print(emp1.pay) #output 72000
+print(emp2.pay) #output 84000
+
+** end of code snippet **
+
+if we had used emp1.raise_amount = 3 rather then Employee.raise_amount = 3, it would have only changed the raise_amount for emp1 but not for emp2.
+
+When to use what:-
+
+- Use self variable when you want to apply the changes of the value for that particular instance and not for the whole data
+
+- Use Class variable when you want to apply the changes of the value of the variable for whole data.
