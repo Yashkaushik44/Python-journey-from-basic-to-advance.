@@ -1,0 +1,17 @@
+It is a good practice to use dictonaries method because in larger code bases the data gets unorganized and  becomes hard to read. Also writing data in numpy.array(['data']) then using pandas.DataFrame(data, index=[],columns=[]) is very hectic for large data.
+
+below is a code example of how dictonaries method can become so easy to read and work on.
+
+'''
+import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({
+    'name': np.array(['Alice', 'Bob', 'Charlie']),
+    'age':  np.array([25, 30, 35]),
+    'city': np.array(['NY', 'LA', 'Chicago']),
+}, index=['r1', 'r2', 'r3'])
+
+print(df)
+
+'''

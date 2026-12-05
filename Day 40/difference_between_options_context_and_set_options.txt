@@ -1,0 +1,13 @@
+                pd.set_option()	                 pd.option_context()
+
+Persistence :	Permanent for the session        Temporary — auto-reverts on exit of the 'with' block 
+                (until explicitly reset)
+
+Scope       :	Affects all subsequent code      Confined to code inside the with block only
+                globally
+
+Safety      :	Mutates global state;            Side-effect-free; safe for production and libraries
+                can silently break other code
+
+
+so, its safer practice and best practice to use the .option_context() function.
